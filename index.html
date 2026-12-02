@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Graduate Career Registry</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f3f5fb;--card:#fff;--tx:#14193f;--mu:#5a6290;--pri:#1b2878;--ind:#4252e0;--acc:#f5a524;--ok:#0d9488;--bad:#c62848;--bd:#d9ddf0;--fld:#fafbff;--sh:0 8px 28px rgba(27,40,120,.1);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0a0f2e;--card:#131944;--tx:#e9ecff;--mu:#a4acd8;--pri:#9aa7ff;--ind:#8c9bff;--ok:#2dd4bf;--bad:#ff7a93;--bd:#2a3170;--fld:#0f1538;--sh:0 8px 28px rgba(0,0,0,.45);color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0a0f2e;--card:#131944;--tx:#e9ecff;--mu:#a4acd8;--pri:#9aa7ff;--ind:#8c9bff;--ok:#2dd4bf;--bad:#ff7a93;--bd:#2a3170;--fld:#0f1538;--sh:0 8px 28px rgba(0,0,0,.45);color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:400 16px/1.6 Figtree,system-ui,sans-serif;background:var(--bg);color:var(--tx)}
+h1,h2,h3{font-family:'Bricolage Grotesque',Georgia,sans-serif;margin:0;line-height:1.15}
+.top{background:#111a5c;color:#dfe3ff;padding:14px 20px;font-size:.88rem;border-bottom:4px solid var(--acc)}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+.hd{padding:34px 0 8px}.hd h1{font-size:clamp(1.9rem,4.5vw,2.8rem);color:var(--pri)}.hd p{color:var(--mu);max-width:560px;margin:8px 0 0}
+.lay{display:grid;gap:24px;padding:20px 0 40px}
+@media(min-width:960px){.lay{grid-template-columns:minmax(0,1fr) 340px;align-items:start}aside{position:sticky;top:16px}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;box-shadow:var(--sh)}
+form.card{padding:8px 26px 26px}
+fieldset{border:0;padding:0;margin:22px 0 0;min-width:0}
+legend{font:700 1.15rem 'Bricolage Grotesque',sans-serif;color:var(--pri);padding:0;margin-bottom:12px;width:100%;border-bottom:1px solid var(--bd);padding-bottom:8px}
+.row{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+label.l,.lb{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+.req::after{content:" *";color:var(--bad)}
+input[type=text],input[type=password],input[type=number],input[type=tel],input[type=email]{width:100%;font:inherit;color:var(--tx);background:var(--fld);border:1.5px solid var(--bd);border-radius:12px;padding:11px 14px;transition:border-color .2s,box-shadow .2s}
+input:focus{outline:0;border-color:var(--ind);box-shadow:0 0 0 4px color-mix(in srgb,var(--ind) 22%,transparent)}
+[aria-invalid=true]{border-color:var(--bad)!important}
+.err{color:var(--bad);font-size:.82rem;min-height:1.2em;margin:5px 0 0}
+.hint{color:var(--mu);font-size:.8rem;margin:4px 0 0}
+.opts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.opt{position:relative}.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.opt span{display:flex;align-items:center;gap:10px;height:100%;padding:11px 14px;border:1.5px solid var(--bd);border-radius:12px;background:var(--fld);font-weight:500;transition:.2s}
+.opt input:hover+span{border-color:var(--ind)}
+.opt input:checked+span{border-color:var(--ind);background:color-mix(in srgb,var(--ind) 14%,var(--card));box-shadow:inset 0 0 0 1px var(--ind);font-weight:600}
+.opt input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.bd{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;font:700 .72rem 'Bricolage Grotesque',sans-serif;flex:none}
+.dz{border:2px dashed var(--bd);border-radius:16px;padding:18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:var(--fld);transition:.2s}
+.dz.o{border-color:var(--ind);background:color-mix(in srgb,var(--ind) 10%,var(--fld))}
+.th{width:84px;height:84px;border-radius:50%;object-fit:cover;background:var(--bd);flex:none;display:grid;place-items:center;overflow:hidden}
+.th img{width:100%;height:100%;object-fit:cover}
+.btn{font:600 .95rem Figtree,sans-serif;border:0;border-radius:12px;padding:11px 20px;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.b1{background:var(--pri);color:#fff}.b2{background:transparent;border:1.5px solid var(--bd);color:var(--tx)}
+:root[data-theme=dark] .b1{color:#0a0f2e}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .b1{color:#0a0f2e}}
+.btn:focus-visible,.dz button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.act{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px;align-items:center}
+.pg{height:8px;border-radius:9px;background:var(--bd);overflow:hidden;flex:1;min-width:120px}.pg i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ok),var(--acc));transition:width .3s}
+.id{overflow:hidden}
+.id .bn{background:linear-gradient(135deg,#111a5c,#3b4bd8);padding:26px 20px 56px;color:#fff;font-size:.82rem;border-bottom:4px solid var(--acc)}
+.id .ph{width:112px;height:112px;border-radius:50%;margin:-56px auto 0;border:4px solid var(--card);background:var(--bd);overflow:hidden;display:grid;place-items:center;position:relative}
+.id .ph img{width:100%;height:100%;object-fit:cover}
+.id .bd2{padding:12px 22px 22px;text-align:center}
+.id h3{font-size:1.4rem;word-break:break-word}.id .sb{color:var(--mu);font-size:.9rem}
+.kv{margin:16px 0 0;text-align:left;font-size:.9rem;border-top:1px solid var(--bd)}
+.kv div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--bd)}
+.kv dt{color:var(--mu)}.kv dd{margin:0;font-weight:600;text-align:right;word-break:break-all}
+.ok{background:color-mix(in srgb,var(--ok) 15%,var(--card));border:1px solid var(--ok);border-radius:14px;padding:14px 18px;margin-bottom:18px}
+.rec{margin-bottom:60px}.rec .hh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:20px 24px 12px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:760px;font-size:.88rem}
+th{text-align:left;padding:11px 14px;background:color-mix(in srgb,var(--ind) 10%,var(--card));font-weight:600;white-space:nowrap}
+td{padding:10px 14px;border-top:1px solid var(--bd);vertical-align:middle}
+td img{width:38px;height:38px;border-radius:50%;object-fit:cover;display:block}
+.x{background:none;border:0;color:var(--bad);cursor:pointer;font:600 .85rem Figtree,sans-serif}
+.empty{padding:26px;color:var(--mu);text-align:center}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.top .btn{padding:7px 14px;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.lg{max-width:420px;margin:40px auto 60px;padding:26px}.lg h2{color:var(--pri);font-size:1.5rem;margin-bottom:4px}
+.sts{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:22px 0}
+.st{padding:16px 18px}.st b{display:block;font:700 1.8rem 'Bricolage Grotesque',sans-serif;color:var(--pri)}.st span{color:var(--mu);font-size:.85rem}
+.tools{padding:0 24px 14px}.tools input{max-width:300px}
+.chip{display:inline-block;border:1px solid var(--bd);border-radius:99px;padding:2px 10px;font-size:.78rem;color:var(--mu);margin:2px 4px 2px 0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><span>Department of Computer Applications · Jamal Mohamed College (Autonomous), Tiruchirappalli</span><button class="btn" id="nav" type="button">Admin login</button></div>
+<div class="w">
+<div id="pub">
+<div class="hd"><h1>Graduate Career Registry</h1><p>Tell us where your degree has taken you. Fields marked * are required, and your ID card on the right updates as you type.</p></div>
+<div class="lay">
+<div>
+<div id="done" class="ok" role="status" hidden></div>
+<form id="f" class="card" novalidate aria-label="Graduate application form">
+<fieldset><legend>Personal details</legend>
+<div class="row">
+<div><label class="l req" for="name">Full name</label><input id="name" type="text" autocomplete="name" maxlength="60" aria-describedby="e-name" placeholder="e.g. Ayesha Fathima"><p class="err" id="e-name" aria-live="polite"></p></div>
+<div><label class="l req" for="age">Age</label><input id="age" type="number" inputmode="numeric" min="18" max="60" aria-describedby="e-age" placeholder="18 – 60"><p class="err" id="e-age" aria-live="polite"></p></div>
+</div>
+<div role="radiogroup" aria-labelledby="lg" aria-describedby="e-gender"><span class="lb req" id="lg">Gender</span>
+<div class="opts" id="g-gender"></div><p class="err" id="e-gender" aria-live="polite"></p></div>
+</fieldset>
+
+<fieldset><legend>Education and career</legend>
+<div role="radiogroup" aria-labelledby="ld" aria-describedby="e-degree"><span class="lb req" id="ld">Degree</span><div class="opts" id="g-degree"></div><p class="err" id="e-degree" aria-live="polite"></p></div>
+<div role="radiogroup" aria-labelledby="lr" aria-describedby="e-role"><span class="lb req" id="lr">Job role</span><div class="opts" id="g-role"></div><p class="err" id="e-role" aria-live="polite"></p></div>
+<div role="radiogroup" aria-labelledby="lc" aria-describedby="e-company"><span class="lb req" id="lc">Company</span><div class="opts" id="g-company"></div><p class="err" id="e-company" aria-live="polite"></p></div>
+</fieldset>
+
+<fieldset><legend>Contact</legend>
+<div class="row">
+<div><label class="l req" for="phone">Mobile number</label><input id="phone" type="tel" inputmode="tel" maxlength="17" autocomplete="tel" aria-describedby="e-phone h-phone" placeholder="98765 43210"><p class="hint" id="h-phone">10-digit Indian mobile number; +91 is optional.</p><p class="err" id="e-phone" aria-live="polite"></p></div>
+<div><label class="l req" for="email">Email address</label><input id="email" type="email" maxlength="100" autocomplete="email" aria-describedby="e-email" placeholder="name@example.com"><p class="err" id="e-email" aria-live="polite"></p></div>
+</div>
+</fieldset>
+
+<fieldset><legend>Photo</legend>
+<div class="dz" id="dz">
+<div class="th" id="pt" aria-hidden="true"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="var(--mu)" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6 8-6s7 1.5 8 6"/></svg></div>
+<div style="flex:1;min-width:200px"><b>Upload a clear, front-facing photo</b>
+<p class="hint">JPG, PNG or WEBP · maximum 2 MB · at least 200 × 200 pixels. Drag a file here or choose one.</p>
+<p class="hint" id="pi"></p>
+<div style="display:flex;gap:10px;margin-top:8px"><button type="button" class="btn b2" id="pb">Choose photo</button><button type="button" class="btn b2" id="pr" hidden>Remove</button></div></div>
+<input type="file" id="pf" accept="image/jpeg,image/png,image/webp" class="vh" aria-label="Photo file" tabindex="-1">
+</div><p class="err" id="e-photo" aria-live="polite"></p>
+</fieldset>
+
+<div class="act"><button class="btn b1" type="submit">Submit application</button><button class="btn b2" type="button" id="rs">Reset</button>
+<div style="display:flex;align-items:center;gap:10px;flex:1;min-width:180px"><div class="pg" role="progressbar" aria-label="Form completion" aria-valuemin="0" aria-valuemax="100" id="pgb"><i id="pgi"></i></div><span id="pp" style="font-size:.85rem;color:var(--mu);min-width:34px">0%</span></div></div>
+</form>
+</div>
+
+<aside aria-label="ID card preview"><div class="card id">
+<div class="bn">Graduate ID card<br><b style="font-size:1rem">Jamal Mohamed College</b></div>
+<div class="ph" id="cph"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--mu)" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6 8-6s7 1.5 8 6"/></svg></div>
+<div class="bd2"><h3 id="cn">Your name</h3><div class="sb" id="cs">Gender · Age</div>
+<dl class="kv"><div><dt>Degree</dt><dd id="cd">–</dd></div><div><dt>Job role</dt><dd id="cr">–</dd></div><div><dt>Company</dt><dd id="cc">–</dd></div><div><dt>Mobile</dt><dd id="cp">–</dd></div><div><dt>Email</dt><dd id="ce">–</dd></div></dl></div>
+</div></aside>
+</div>
+
+</div>
+
+<div id="adm" hidden>
+<div id="loginv" class="card lg">
+<h2>Admin login</h2><p class="hint" style="margin:0 0 6px">Sign in to view submitted applications.</p>
+<form id="lf" novalidate>
+<label class="l req" for="au">User name</label><input id="au" type="text" maxlength="30" autocomplete="username" aria-describedby="e-au"><p class="err" id="e-au" aria-live="polite"></p>
+<label class="l req" for="ap">Password</label><input id="ap" type="password" maxlength="64" autocomplete="current-password" aria-describedby="e-ap"><p class="err" id="e-ap" aria-live="polite"></p>
+<p class="err" id="le" role="alert"></p>
+<div class="act" style="margin-top:12px"><button class="btn b1" id="lbtn" type="submit">Sign in</button></div>
+</form></div>
+
+<div id="dash" hidden>
+<div class="hd"><h1>Admin dashboard</h1><p>Applications stored in your Google Sheet.</p></div>
+<div class="sts" id="sts"></div>
+<section class="card rec" aria-labelledby="rh"><div class="hh"><h2 id="rh" style="font-size:1.35rem">Registered graduates <span id="rc" style="color:var(--mu);font-weight:500;font-size:1rem"></span></h2>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn b1" id="dl" type="button">Download CSV</button><button class="btn b2" id="cp2" type="button">Copy as CSV</button><button class="btn b2" id="rf" type="button">Refresh</button><button class="btn b2" id="lo" type="button">Log out</button></div></div>
+<div class="tools"><input id="q" type="text" maxlength="60" placeholder="Search name, company, email…" aria-label="Search applications"></div>
+<p class="hint" style="padding:0 24px" id="cm" role="status"></p>
+<div class="tw"><table><thead><tr><th>Photo</th><th>Ref</th><th>Name</th><th>Gender / Age</th><th>Degree</th><th>Role</th><th>Company</th><th>Contact</th><th><span class="vh">Actions</span></th></tr></thead><tbody id="tb"></tbody></table><div class="empty" id="em">No applications yet.</div></div>
+</section>
+</div>
+</div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const OPT={gender:['Male','Female','Other'],degree:['BCA','MCA','B.Sc','M.Sc'],role:['Developer','Analyst','Tester','Software Architect'],company:['Infosys','Zoho','TCS','Google']};
+const COL={Infosys:'#007cc3',Zoho:'#d9342b',TCS:'#4a4f9c',Google:'#1a8f4b'};
+const INI={Infosys:'In',Zoho:'Zo',TCS:'TCS',Google:'G'};
+const LAB={gender:'gender',degree:'degree',role:'job role',company:'company'};
+for(const k in OPT)$('#g-'+k).innerHTML=OPT[k].map(v=>`<label class="opt"><input type="radio" name="${k}" value="${v}"><span>${k=='company'?`<i class="bd" style="background:${COL[v]}">${INI[v]}</i>`:''}${v}</span></label>`).join('');
+const F=['name','gender','age','degree','role','company','phone','email','photo'];
+let photo='',tried=false,R=[];
+const normPhone=v=>{let d=v.replace(/[\s-]/g,'');if(/^\+91/.test(d))d=d.slice(3);else if(/^91\d{10}$/.test(d))d=d.slice(2);else if(/^0\d{10}$/.test(d))d=d.slice(1);return d};
+const V={
+ name:v=>/^[A-Za-z][A-Za-z .'’-]{1,59}$/.test(v.trim())?'':'Enter your full name using letters only (2–60 characters).',
+ age:v=>{const n=Number(v);return v!==''&&Number.isInteger(n)&&n>=18&&n<=60?'':'Enter a whole number between 18 and 60.'},
+ phone:v=>/^[6-9]\d{9}$/.test(normPhone(v))?'':'Enter a valid 10-digit mobile number starting with 6, 7, 8 or 9.',
+ email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())?'':'Enter a valid email address, e.g. name@example.com.',
+ photo:v=>v?'':'Please upload a photo.'};
+['gender','degree','role','company'].forEach(k=>V[k]=v=>v?'':'Please choose a '+LAB[k]+'.');
+function val(k){if(k=='photo')return photo;if(OPT[k]){const c=document.querySelector(`input[name=${k}]:checked`);return c?c.value:''}return $('#'+k).value}
+let photoErr='';
+function show(k){const m=k=='photo'?(photoErr||V.photo(photo)):V[k](val(k));$('#e-'+k).textContent=m;const el=$('#'+k);if(el)el.setAttribute('aria-invalid',!!m);return !!m}
+function update(){
+ const g=val('gender'),a=val('age'),n=val('name').trim(),p=val('phone').trim(),e=val('email').trim();
+ $('#cn').textContent=n||'Your name';$('#cs').textContent=(g||'Gender')+' · '+(a?a+' yrs':'Age');
+ $('#cd').textContent=val('degree')||'–';$('#cr').textContent=val('role')||'–';$('#cc').textContent=val('company')||'–';$('#cp').textContent=p||'–';$('#ce').textContent=e||'–';
+ const ok=F.filter(k=>!V[k](val(k))).length,pc=Math.round(ok/F.length*100);
+ $('#pgi').style.width=pc+'%';$('#pp').textContent=pc+'%';$('#pgb').setAttribute('aria-valuenow',pc);
+}
+function setPhoto(src){const img=src?`<img src="${src}" alt="Selected photo preview">`:null;
+ $('#pt').innerHTML=img||'<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="var(--mu)" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6 8-6s7 1.5 8 6"/></svg>';
+ $('#cph').innerHTML=img||'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--mu)" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6 8-6s7 1.5 8 6"/></svg>';
+ $('#pr').hidden=!src}
+function pErr(m){photoErr=m;$('#e-photo').textContent=m}
+function loadPhoto(file){
+ if(!file)return;pErr('');$('#pi').textContent='';
+ if(!/^image\/(jpeg|png|webp)$/.test(file.type))return pErr('Unsupported file type. Use a JPG, PNG or WEBP image.');
+ if(file.size>2*1024*1024)return pErr('This photo is '+(file.size/1048576).toFixed(1)+' MB. The maximum size is 2 MB.');
+ const r=new FileReader();
+ r.onload=()=>{const im=new Image();
+  im.onload=()=>{if(Math.min(im.width,im.height)<200)return pErr('This photo is '+im.width+' × '+im.height+' px. The minimum is 200 × 200 px.');
+   const s=Math.min(im.width,im.height),c=document.createElement('canvas');c.width=c.height=320;
+   c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,320,320);
+   photo=c.toDataURL('image/jpeg',.85);setPhoto(photo);
+   $('#pi').textContent=file.name+' · '+Math.round(file.size/1024)+' KB · '+im.width+' × '+im.height+' px (cropped to a square)';update()};
+  im.onerror=()=>pErr('This file could not be read as an image.');im.src=r.result};
+ r.onerror=()=>pErr('This file could not be read.');r.readAsDataURL(file)}
+const pf=$('#pf'),dz=$('#dz');
+$('#pb').onclick=()=>pf.click();
+pf.onchange=()=>{loadPhoto(pf.files[0]);pf.value=''};
+$('#pr').onclick=()=>{photo='';pErr('');$('#pi').textContent='';setPhoto('');update();if(tried)show('photo')};
+['dragenter','dragover'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add('o')}));
+['dragleave','drop'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove('o')}));
+dz.addEventListener('drop',e=>loadPhoto(e.dataTransfer.files[0]));
+const form=$('#f');
+form.addEventListener('input',update);
+form.addEventListener('change',e=>{update();const k=e.target.name||e.target.id;if(OPT[k]&&tried||OPT[k])show(k)});
+form.addEventListener('focusout',e=>{const k=e.target.id;if(['name','age','phone','email'].includes(k)&&(e.target.value!==''||tried))show(k)});
+function clearForm(){form.reset();photo='';pErr('');$('#pi').textContent='';setPhoto('');F.forEach(k=>{$('#e-'+k).textContent='';const el=$('#'+k);if(el)el.removeAttribute('aria-invalid')});tried=false;update()}
+$('#rs').onclick=clearForm;
+/* ===== CONFIG: paste your Google Apps Script web app URL here ===== */
+const SHEETS_URL='https://script.google.com/macros/s/AKfycbxdolrLgp9KvM_ThGybbvXrCUAWx8iRgRN5MM6xBqxhfHpLWSVJfoJwgDnSBPLN4-Ax/exec';
+/* ================================================================== */
+const configured=()=>/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(SHEETS_URL);
+async function api(body){
+ const r=await fetch(SHEETS_URL,{method:'POST',body:JSON.stringify(body)});
+ const j=await r.json();if(!j.ok)throw new Error(j.error||'Request failed');return j}
+let isAdmin=false,view='pub',cred=null;
+form.onsubmit=async e=>{e.preventDefault();if(form.dataset.busy)return;tried=true;let first=null;
+ F.forEach(k=>{if(show(k)&&!first)first=k});
+ if(first){const t=first=='photo'?$('#pb'):OPT[first]?document.querySelector(`input[name=${first}]`):$('#'+first);t.focus();t.scrollIntoView({block:'center',behavior:'smooth'});return}
+ const d=$('#done'),say=(h,bad)=>{d.hidden=false;d.style.borderColor=bad?'var(--bad)':'';d.innerHTML=h;d.scrollIntoView({block:'center',behavior:'smooth'})};
+ if(!configured())return say('<b>Google Sheet not connected.</b> Set <code>SHEETS_URL</code> in the page to your Apps Script web app URL.',true);
+ const btn=form.querySelector('button[type=submit]');form.dataset.busy='1';btn.disabled=true;btn.textContent='Submitting…';
+ const entry={name:val('name').trim().replace(/\s+/g,' '),gender:val('gender'),age:val('age'),degree:val('degree'),role:val('role'),company:val('company'),phone:normPhone(val('phone')),email:val('email').trim().toLowerCase(),photo};
+ try{const r=await api({action:'submit',entry});clearForm();say('<b>Application submitted.</b> Your reference number is <b>'+esc(r.ref)+'</b>.')}
+ catch(x){say('<b>Could not submit.</b> '+esc(x.message)+' Your details are still in the form.',true)}
+ finally{delete form.dataset.busy;btn.disabled=false;btn.textContent='Submit application'}};
+
+/* ---------- admin ---------- */
+const safeId=p=>/^[\w-]{10,}$/.test(p||'')?p:'';
+const msg=m=>{$('#cm').textContent=m};
+function filtered(){const q=($('#q').value||'').trim().toLowerCase();return q?R.filter(r=>[r.ref,r.name,r.gender,r.degree,r.role,r.company,r.email,r.phone].join(' ').toLowerCase().includes(q)):R}
+function top(rows,k){const m={};rows.forEach(r=>m[r[k]]=(m[r[k]]||0)+1);return Object.entries(m).sort((a,b)=>b[1]-a[1])}
+function render(){
+ if(!isAdmin)return;const A=R,L=filtered();
+ const chips=k=>top(A,k).map(([n,c])=>`<span class="chip">${esc(n)} · ${c}</span>`).join('')||'–';
+ $('#sts').innerHTML=`<div class="card st"><b>${A.length}</b><span>Total applications</span></div><div class="card st"><span>By company</span><div>${chips('company')}</div></div><div class="card st"><span>By degree</span><div>${chips('degree')}</div></div><div class="card st"><span>By role</span><div>${chips('role')}</div></div>`;
+ $('#tb').innerHTML=L.map(r=>{const id=safeId(r.photoId);return `<tr><td>${id?`<img src="https://drive.google.com/thumbnail?id=${id}&sz=w100" alt="Photo of ${esc(r.name)}" referrerpolicy="no-referrer">`:''}</td><td>${esc(r.ref)}</td><td><b>${esc(r.name)}</b></td><td>${esc(r.gender)}, ${esc(r.age)}</td><td>${esc(r.degree)}</td><td>${esc(r.role)}</td><td>${esc(r.company)}</td><td>+91 ${esc(r.phone)}<br><span style="color:var(--mu)">${esc(r.email)}</span></td><td><button class="x" data-ref="${esc(r.ref)}" aria-label="Delete ${esc(r.name)}">Delete</button></td></tr>`}).join('');
+ $('#em').hidden=L.length>0;$('#em').textContent=A.length?'No applications match your search.':'No applications yet.';
+ $('#rc').textContent=A.length?'('+(L.length==A.length?A.length:L.length+' of '+A.length)+')':''}
+async function load(){msg('Loading…');try{const r=await api({action:'list',user:cred.u,pass:cred.p});R=r.rows||[];msg('');render()}catch(x){msg('Could not load data: '+x.message)}}
+function route(){$('#pub').hidden=view!='pub';$('#adm').hidden=view!='adm';$('#loginv').hidden=isAdmin;$('#dash').hidden=!isAdmin;$('#nav').textContent=view=='adm'?'← Back to form':'Admin login';window.scrollTo({top:0})}
+$('#nav').onclick=()=>{view=view=='adm'?'pub':'adm';route()};
+let fails=0,lockUntil=0;
+$('#lf').onsubmit=async e=>{e.preventDefault();const u=$('#au').value.trim(),p=$('#ap').value,le=$('#le');
+ $('#e-au').textContent=!u?'Enter the user name.':!/^[A-Za-z0-9_.-]{1,30}$/.test(u)?'Use letters, numbers, . _ - only (max 30).':'';
+ $('#e-ap').textContent=!p?'Enter the password.':p.length>64?'Password is too long.':'';
+ $('#au').setAttribute('aria-invalid',!!$('#e-au').textContent);$('#ap').setAttribute('aria-invalid',!!$('#e-ap').textContent);
+ le.textContent='';if($('#e-au').textContent||$('#e-ap').textContent)return;
+ if(Date.now()<lockUntil)return le.textContent='Too many attempts. Wait '+Math.ceil((lockUntil-Date.now())/1000)+' seconds.';
+ if(!configured())return le.textContent='Google Sheet not connected yet (set SHEETS_URL).';
+ const b=$('#lbtn');b.disabled=true;le.textContent='Signing in…';
+ try{const r=await api({action:'list',user:u,pass:p});cred={u,p};isAdmin=true;R=r.rows||[];fails=0;$('#ap').value='';le.textContent='';route();render()}
+ catch(x){if(/login/i.test(x.message)){if(++fails>=3){lockUntil=Date.now()+30000;fails=0}le.textContent='Incorrect user name or password.'}else le.textContent=x.message}
+ finally{b.disabled=false}};
+$('#lo').onclick=()=>{isAdmin=false;cred=null;R=[];view='pub';route()};
+$('#rf').onclick=load;
+$('#q').addEventListener('input',render);
+$('#tb').onclick=async e=>{const b=e.target.closest('.x');if(!b)return;const ref=b.dataset.ref,r=R.find(x=>x.ref===ref);if(!r||!confirm('Delete '+ref+' ('+r.name+') from the Google Sheet? This cannot be undone.'))return;
+ try{await api({action:'delete',ref,user:cred.u,pass:cred.p});await load();msg('Deleted '+ref+'.')}catch(x){msg('Could not delete: '+x.message)}};
+const guard=v=>{v=String(v==null?'':v);return /^[=+\-@\t\r]/.test(v)?"'"+v:v};
+function buildCsv(rows){const q=s=>'"'+String(s).replace(/"/g,'""')+'"',h=['Ref','Name','Gender','Age','Degree','Role','Company','Mobile','Email','Submitted','Photo URL'];
+ return [h.map(q).join(',')].concat(rows.map(r=>[r.ref,guard(r.name),r.gender,r.age,r.degree,r.role,r.company,'+91'+r.phone,guard(r.email),r.ts,r.photoUrl].map(q).join(','))).join('\r\n')}
+$('#dl').onclick=()=>{const rows=filtered();if(!rows.length)return msg('There is nothing to download yet.');
+ const blob=new Blob(['\ufeff'+buildCsv(rows)],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download='graduate-registry-'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);msg('CSV downloaded ('+rows.length+' records).')};
+$('#cp2').onclick=()=>{const rows=filtered();if(!rows.length)return msg('There is nothing to copy yet.');const csv=buildCsv(rows);
+ const fb=()=>{const t=document.createElement('textarea');t.value=csv;document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();msg(ok?'CSV copied. Paste it into Google Sheets or Excel.':'Copy was blocked by the browser.')};
+ try{navigator.clipboard.writeText(csv).then(()=>msg('CSV copied. Paste it into Google Sheets or Excel.'),fb)}catch(e){fb()}};
+update();route();
+</script>
+</body>
+</html>
